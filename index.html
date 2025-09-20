@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perfumes AGAN - Perfumes de mucha exclusividad</title>
+    <meta name="description" content="Perfumes AGAN: colección de perfumes exclusivos en Paraguay. Descubre fragancias como Jean Paul Gaultier, Dior, Paco Rabanne, Lattafa y más.">
+    <meta property="og:title" content="Perfumes AGAN - Perfumes de mucha exclusividad">
+    <meta property="og:description" content="Descubre nuestra colección de perfumes exclusivos al mejor precio en Paraguay.">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_PY">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="logo-a.png">
+    <link rel="stylesheet" href="main.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">
+                <span class="logo-text">Perfumes AGAN</span>
+            </div>
+            <button class="nav-toggle" aria-label="Abrir menú" aria-controls="nav-menu" aria-expanded="false">
+                ☰
+            </button>
+            <ul class="nav-links" id="nav-menu">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#productos">Productos</a></li>
+                <li><a href="#sobre-nosotros">Sobre Nosotros</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+                <li>
+                    <button class="btn-carrito" onclick="mostrarCarrito()" aria-label="Ver carrito">
+                        <span class="nav-cart-badge" id="nav-cart-badge" style="display:none;">0</span>
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">
+                            <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zm10 0c-1.1 0-1.99.9-1.99 2S15.9 22 17 22s2-.9 2-2-.9-2-2-2zM7.17 14h9.66c.75 0 1.41-.41 1.75-1.03l3.58-6.49A1 1 0 0 0 21.33 5H6.21L5.27 3.28A1 1 0 0 0 4.39 3H2a1 1 0 1 0 0 2h1.61l3.6 6.59L6 13c0 1.1.9 2 2 2z"/>
+                        </svg>
+                        Carrito
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->  
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>Perfumes de mucha exclusividad</h1>
+            <p>Descubre nuestra amplia variedad de perfumes con más exclusividad del todo Paraguay</p>
+            <a href="#productos" class="cta-button">Nuestra Colección</a>
+        </div>
+    </section>
+
+    <!-- Productos -->
+    <section id="productos" class="productos fade-in">
+        <h2>Nuestros Productos</h2>
+        
+        <!-- Filtro de precio con dropdown -->
+        <div class="filtros-container">
+            <div class="filtro-dropdown">
+                <button class="filtro-btn-principal" onclick="toggleDropdown()" aria-haspopup="listbox" aria-expanded="false" aria-controls="dropdown-menu">
+                    <span id="filtro-texto">Ordenar por precio</span>
+                    <span class="dropdown-arrow">▼</span>
+                </button>
+                <div class="dropdown-menu" id="dropdown-menu">
+                    <div class="dropdown-item" data-tipo="original" onclick="ordenarProductos('original')">Orden Original</div>
+                    <div class="dropdown-item" data-tipo="menor-precio" onclick="ordenarProductos('menor-precio')">Menor Precio</div>
+                    <div class="dropdown-item" data-tipo="mayor-precio" onclick="ordenarProductos('mayor-precio')">Mayor Precio</div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="productos-grid">
+            <!-- Producto 1: Jean Paul Gaultier Ultra Male -->
+            <div class="producto-card" data-precio="58.80" onclick="window.location.href='detalle.html?producto=jean-paul-gaultier'">
+                <div class="producto-imagen-container">
+                    <div class="carrusel-imagenes">
+                        <div class="imagen-producto activa">
+                            <img src="jeanpaul-primera-foto.png" alt="Jean Paul Gaultier Ultra Male - Vista 1" loading="lazy">
+                        </div>
+                        <div class="imagen-producto">
+                            <img src="jeanpaul-segunda-foto.png" alt="Jean Paul Gaultier Ultra Male - Vista 2" loading="lazy">
+                        </div>
+                        <div class="imagen-producto">
+                            <img src="jeanpaul-tercera-foto.png" alt="Jean Paul Gaultier Ultra Male - Vista 3" loading="lazy">
+                        </div>
+                    </div>
+                    <!-- Botones del carrusel -->
+                    <button class="carrusel-btn prev" onclick="event.stopPropagation(); cambiarImagen(this, -1)" aria-label="Anterior">&#10094;</button>
+                    <button class="carrusel-btn next" onclick="event.stopPropagation(); cambiarImagen(this, 1)" aria-label="Siguiente">&#10095;</button>
+                    
+                </div>
+                <div class="producto-info">
+                    <h3>Jean Paul Gaultier Ultra Male</h3>
+                    <p>Un perfume intenso, dulce y seductor para hombres modernos.</p>
+                    <span class="precio">US$ 58,80</span>
+                    <button class="btn-comprar" onclick="event.stopPropagation(); comprarProducto('Jean Paul Gaultier Ultra Male')">Comprar</button>
+                </div>
+            </div>
+
+        <!-- Producto 7: Lattafa Khamrah Eau de Parfum -->
+        <div class="producto-card" data-precio="16.50" onclick="window.location.href='detalle.html?producto=lattafa-khamrah'">
+            <div class="producto-imagen-container">
+                <div class="carrusel-imagenes">
+                    <div class="imagen-producto activa">
+                        <img src="lataffa-parfum.png" alt="Lattafa Khamrah Eau de Parfum - Vista 1" loading="lazy">
+                    </div>
+                    <div class="imagen-producto">
+                        <img src="lattafa-parfum-segunda-foto.jpg" alt="Lattafa Khamrah Eau de Parfum - Vista 2" loading="lazy">
+                    </div>
+                    <div class="imagen-producto">
+                        <img src="lattafa-parfum-tercera-foto.png" alt="Lattafa Khamrah Eau de Parfum - Vista 3" loading="lazy">
+                    </div>
+                </div>
+                <!-- Botones del carrusel -->
+                <button class="carrusel-btn prev" onclick="event.stopPropagation(); cambiarImagen(this, -1)" aria-label="Anterior">&#10094;</button>
+                <button class="carrusel-btn next" onclick="event.stopPropagation(); cambiarImagen(this, 1)" aria-label="Siguiente">&#10095;</button>
+            </div>
+            <div class="producto-info">
+                <h3>Lattafa Khamrah Eau de Parfum</h3>
+                <p>Sumérgete en una fragancia cálida, especiada y lujosa.</p>
+                <span class="precio">US$ 16,50</span>
+                <button class="btn-comprar" onclick="event.stopPropagation(); comprarProducto('Lattafa Khamrah Eau de Parfum')">Comprar</button>
+            </div>
+        </div>
+
+            <!-- Producto 2: Armaf Club De Nuit -->
+            <div class="producto-card" data-precio="22.00" onclick="window.location.href='detalle.html?producto=armaf-odyssey-mandarin'">
+                <div class="producto-imagen-container">
+                    <div class="carrusel-imagenes">
+                        <div class="imagen-producto activa">
+                            <img src="armaf-mandarin-segunda-foto.png" alt="Armaf Club De Nuit - Vista 1" class="png" loading="lazy">
+                        </div>
+                        <div class="imagen-producto">
+                            <img src="armaf-mandarin-primera-foto.png" alt="Armaf Club De Nuit - Vista 2" class="png" loading="lazy">
+                        </div>
+                        <div class="imagen-producto">
+                            <img src="armaf-mandarin-tercera-foto.png" alt="Armaf Club De Nuit - Vista 3" class="png" loading="lazy">
+                        </div>
+                    </div>
+                    <!-- Botones del carrusel -->
+                    <button class="carrusel-btn prev" onclick="event.stopPropagation(); cambiarImagen(this, -1)" aria-label="Anterior">&#10094;</button>
+                    <button class="carrusel-btn next" onclick="event.stopPropagation(); cambiarImagen(this, 1)" aria-label="Siguiente">&#10095;</button>
+                </div>
+                <div class="producto-info">
+                    <h3>Armaf Odyssey Mandarin Sky</h3>
+                    <p>Fragancia fresca y elegante, ideal para cualquier ocasión.</p>
+                    <span class="precio">US$ 22,00</span>
+                    <button class="btn-comprar" onclick="event.stopPropagation(); comprarProducto('Armaf Odyssey Mandarin Sky')">Comprar</button>
+                </div>
+            </div>
+
+            <!-- Producto 3: Paco Rabanne 1 Million -->
+            <div class="producto-card" data-precio="46.30" onclick="window.location.href='detalle.html?producto=paco-rabanne-1-million'">
+                <div class="producto-imagen-container">
+                    <div class="carrusel-imagenes">
+                        <div class="imagen-producto activa">
+                            <img src="paco-rabanne-segunda-foto.png" alt="Paco Rabanne 1 Million - Vista 1" loading="lazy">
+                        </div>
+                        <div class="imagen-producto">
+                            <img src="paco-rabanne-primera-foto.png" alt="Paco Rabanne 1 Million - Vista 2" loading="lazy">
+                        </div>
+                        <div class="imagen-producto">
+                            <img src="paco-rabanne-tercera-foto.png" alt="Paco Rabanne 1 Million - Vista 3" loading="lazy">
+                        </div>
+                    </div>
+                    <!-- Botones del carrusel -->
+                    <button class="carrusel-btn prev" onclick="event.stopPropagation(); cambiarImagen(this, -1)" aria-label="Anterior">&#10094;</button>
+                    <button class="carrusel-btn next" onclick="event.stopPropagation(); cambiarImagen(this, 1)" aria-label="Siguiente">&#10095;</button>
+                </div>
+                <div class="producto-info">
+                    <h3>Paco Rabanne 1 Million</h3>
+                    <p>El clásico dorado, símbolo de éxito y lujo masculino.</p>
+                    <span class="precio">US$ 46,30</span>
+                    <button class="btn-comprar" onclick="event.stopPropagation(); comprarProducto('Paco Rabanne 1 Million')">Comprar</button>
+                </div>
+            </div>
+
+            <!-- Producto 4: Christian Dior Sauvage -->
+            <div class="producto-card" data-precio="48.00" onclick="window.location.href='detalle.html?producto=christian-dior-sauvage'">
+                <div class="producto-imagen-container">
+                    <div class="carrusel-imagenes">
+                        <div class="imagen-producto activa">
+                            <img src="christian-dior-sauvage.png" alt="Christian Dior Sauvage - Vista 1" loading="lazy">
+                        </div>
+                        <div class="imagen-producto">
+                            <img src="christian-dior-sauvage-segunda.png" alt="Christian Dior Sauvage - Vista 2" loading="lazy">
+                        </div>
+                        <div class="imagen-producto">
+                            <img src="christian-dior-sauvage-tercera.png" alt="Christian Dior Sauvage - Vista 3" loading="lazy">
+                        </div>
+                    </div>
+                    <!-- Botones del carrusel -->
+                    <button class="carrusel-btn prev" onclick="event.stopPropagation(); cambiarImagen(this, -1)" aria-label="Anterior">&#10094;</button>
+                    <button class="carrusel-btn next" onclick="event.stopPropagation(); cambiarImagen(this, 1)" aria-label="Siguiente">&#10095;</button>
+                </div>
+                <div class="producto-info">
+                    <h3>Christian Dior Sauvage</h3>
+                    <p>Una fragancia fresca y poderosa, inspirada en la naturaleza.</p>
+                    <span class="precio">US$ 48,00</span>
+                    <button class="btn-comprar" onclick="event.stopPropagation(); comprarProducto('Christian Dior Sauvage')">Comprar</button>
+                </div>
+            </div>
+
+            <!-- Producto 5: Lattafa Bade'e Al Oud -->
+            <div class="producto-card" data-precio="17.75" onclick="window.location.href='detalle.html?producto=lattafa-bade-al-oud'">
+                <div class="producto-imagen-container">
+                    <div class="carrusel-imagenes">
+                        <div class="imagen-producto activa">
+                            <img src="lattafa-bade-e-al-oud.jpg" alt="Lattafa Bade'e Al Oud - Vista 1" loading="lazy">
+                        </div>
+                        <div class="imagen-producto">
+                            <img src="lattafa-bade-e-al-oud-segunda.jpg" alt="Lattafa Bade'e Al Oud - Vista 2" loading="lazy">
+                        </div>
+                        <div class="imagen-producto">
+                            <img src="lattafa-bade-e-al-oud-tercera.png" alt="Lattafa Bade'e Al Oud - Vista 3" loading="lazy">
+                        </div>
+                    </div>
+                    <!-- Botones del carrusel -->
+                    <button class="carrusel-btn prev" onclick="event.stopPropagation(); cambiarImagen(this, -1)" aria-label="Anterior">&#10094;</button>
+                    <button class="carrusel-btn next" onclick="event.stopPropagation(); cambiarImagen(this, 1)" aria-label="Siguiente">&#10095;</button>
+                </div>
+                <div class="producto-info">
+                    <h3>Lattafa Bade'e Al Oud</h3>
+                    <p>Perfume árabe con notas intensas y exóticas de oud y especias.</p>
+                    <span class="precio">US$ 17,75</span>
+                    <button class="btn-comprar" onclick="event.stopPropagation(); comprarProducto('Lattafa Bade\'e Al Oud')">Comprar</button>
+                </div>
+            </div>
+
+            <!-- Producto 6: Paco Rabanne Invictus -->
+            <div class="producto-card" data-precio="45.99" onclick="window.location.href='detalle.html?producto=paco-rabanne-invictus'">
+                <div class="producto-imagen-container">
+                    <div class="carrusel-imagenes">
+                        <div class="imagen-producto activa">
+                            <img src="paco-rabanne-invictus.png" alt="Paco Rabanne Invictus - Vista 1" loading="lazy">
+                        </div>
+                        <div class="imagen-producto">
+                            <img src="paco-rabanne-invictus-segunda-foto.png" alt="Paco Rabanne Invictus - Vista 2" loading="lazy">
+                        </div>
+                        <div class="imagen-producto">
+                            <img src="paco-rabanne-invictus-tercera-foto.png" alt="Paco Rabanne Invictus - Vista 3" loading="lazy">
+                        </div>
+                    </div>
+                    <!-- Botones del carrusel -->
+                    <button class="carrusel-btn prev" onclick="event.stopPropagation(); cambiarImagen(this, -1)" aria-label="Anterior">&#10094;</button>
+                    <button class="carrusel-btn next" onclick="event.stopPropagation(); cambiarImagen(this, 1)" aria-label="Siguiente">&#10095;</button>
+                </div>
+                <div class="producto-info">
+                    <h3>Paco Rabanne Invictus</h3>
+                    <p>Frescura y energía en una fragancia deportiva y moderna.</p>
+                    <span class="precio">US$ 45,99</span>
+                    <button class="btn-comprar" onclick="event.stopPropagation(); comprarProducto('Paco Rabanne Invictus')">Comprar</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Sobre Nosotros -->
+    <section id="sobre-nosotros" class="sobre-nosotros fade-in">
+        <div class="sobre-content">
+            <h2>Sobre Perfumes AGAN</h2>
+            <p>Esta pagina solo es una simulación de pagina, una empresa de ventas de perfumes hecha por
+                Antonio.</p>
+            <p>El significado de AGAN es A de Antonio, la G de Gabriel, la A de Ayala y la N de Noguera, 
+                osea mi nombre completo.
+            </p>
+            <p>Esta es una simulación de una página de ventas de perfumes. Gracias por visitar.</p>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="contacto fade-in">
+        <h2>Contáctanos</h2>
+        <form class="contacto-form" onsubmit="enviarMensaje(event)">
+            <div class="form-group">
+                <label for="nombre">Nombre:</label>
+                <input type="text" id="nombre" name="nombre" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+            <div class="form-group">
+                <label for="mensaje">Mensaje:</label>
+                <textarea id="mensaje" name="mensaje" rows="5" required></textarea>
+            </div>
+            <button type="submit" class="cta-button">Enviar Mensaje</button>
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 Perfumes AGAN. Todos los derechos reservados.</p>
+        <p>📧 antoniogabrielnoguex@gmail.com | 📞 +595 0984665737</p>
+    </footer>
+
+    <!-- Modal del carrito -->
+    <div id="modal-carrito" class="modal-carrito" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="titulo-carrito">
+        <div class="modal-carrito-contenido" role="document">
+            <span class="cerrar-modal" onclick="cerrarCarrito()" aria-label="Cerrar">&times;</span>
+            <h2 id="titulo-carrito">Tu carrito</h2>
+            <div id="carrito-lista"></div>
+            <div class="carrito-total ct-fade" style="margin: 1em 0; font-weight: bold;">
+                Total: US$ <span id="carrito-total">0.00</span>
+            </div>
+            <button onclick="openWhatsAppFlow()" class="btn-wa-modal ct-fade">
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="18" height="18" aria-hidden="true" focusable="false">
+                <path fill="#fff" d="M19.11 17.23c-.31-.16-1.83-.9-2.11-1.01-.28-.11-.49-.16-.7.16-.21.31-.8 1.01-.98 1.22-.18.21-.36.24-.68.08-.31-.16-1.34-.49-2.55-1.56-.94-.84-1.58-1.88-1.76-2.2-.18-.31-.02-.48.14-.64.15-.15.31-.36.47-.54.16-.18.21-.31.31-.52.1-.21.05-.39-.03-.54-.08-.16-.7-1.68-.96-2.3-.25-.6-.5-.52-.7-.52-.18 0-.39-.02-.6-.02-.21 0-.54.08-.82.39-.28.31-1.08 1.06-1.08 2.58 0 1.52 1.11 2.99 1.26 3.2.16.21 2.19 3.34 5.3 4.69.74.32 1.32.51 1.77.65.74.24 1.42.21 1.95.13.6-.09 1.83-.75 2.09-1.48.26-.73.26-1.36.18-1.48-.08-.12-.28-.2-.59-.36z"/>
+                <path fill="#fff" d="M16 3C8.82 3 3 8.82 3 16c0 2.3.62 4.46 1.69 6.32L3 29l6.86-1.65C11.63 28.37 13.74 29 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.75c-2.06 0-3.97-.61-5.56-1.65l-.4-.26-4.06.98.97-3.96-.27-.41A10.69 10.69 0 0 1 5.25 16c0-5.92 4.83-10.75 10.75-10.75S26.75 10.08 26.75 16 21.92 26.75 16 26.75z"/>
+              </svg>
+              Enviar por WhatsApp
+            </button>
+            <button onclick="vaciarCarrito()" class="btn-comprar ct-fade">Vaciar carrito</button>
+        </div>
+    </div>
+
+    <!-- Botón flotante de WhatsApp (no altera el carrito) -->
+    <button class="wa-fab" onclick="openWhatsAppFlow()" aria-label="Enviar pedido por WhatsApp">
+      <span class="wa-badge" id="wa-badge" style="display:none;">0</span>
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="22" height="22" aria-hidden="true" focusable="false">
+        <path fill="#fff" d="M19.11 17.23c-.31-.16-1.83-.9-2.11-1.01-.28-.11-.49-.16-.7.16-.21.31-.8 1.01-.98 1.22-.18.21-.36.24-.68.08-.31-.16-1.34-.49-2.55-1.56-.94-.84-1.58-1.88-1.76-2.2-.18-.31-.02-.48.14-.64.15-.15.31-.36.47-.54.16-.18.21-.31.31-.52.1-.21.05-.39-.03-.54-.08-.16-.7-1.68-.96-2.3-.25-.6-.5-.52-.7-.52-.18 0-.39-.02-.6-.02-.21 0-.54.08-.82.39-.28.31-1.08 1.06-1.08 2.58 0 1.52 1.11 2.99 1.26 3.2.16.21 2.19 3.34 5.3 4.69.74.32 1.32.51 1.77.65.74.24 1.42.21 1.95.13.6-.09 1.83-.75 2.09-1.48.26-.73.26-1.36.18-1.48-.08-.12-.28-.2-.59-.36z"/>
+        <path fill="#fff" d="M16 3C8.82 3 3 8.82 3 16c0 2.3.62 4.46 1.69 6.32L3 29l6.86-1.65C11.63 28.37 13.74 29 16 29c7.18 0 13-5.82 13-13S23.18 3 16 3zm0 23.75c-2.06 0-3.97-.61-5.56-1.65l-.4-.26-4.06.98.97-3.96-.27-.41A10.69 10.69 0 0 1 5.25 16c0-5.92 4.83-10.75 10.75-10.75S26.75 10.08 26.75 16 21.92 26.75 16 26.75z"/>
+      </svg>
+    </button>
+
+    <!-- Panel deslizante para WhatsApp -->
+    <div id="wa-panel" class="wa-panel" style="display:none;" role="dialog" aria-modal="true" aria-labelledby="wa-titulo">
+        <div class="wa-panel-contenido" role="document">
+            <span class="wa-panel-cerrar" onclick="cerrarPanelWhatsApp()" aria-label="Cerrar">&times;</span>
+            <h3 id="wa-titulo">Enviar por WhatsApp</h3>
+            <p style="color:#6b7280; margin-bottom:0.75rem;">Usa tu carrito actual para preparar el mensaje.</p>
+            <div class="wa-campo">
+                <label for="wa-nombre">Nombre completo (obligatorio)</label>
+                <input type="text" id="wa-nombre" placeholder="Tu nombre" required>
+            </div>
+            <div class="wa-campo">
+                <label for="wa-nota">Nota (opcional)</label>
+                <textarea id="wa-nota" rows="2" placeholder="Ej: Entregar después de las 18:00"></textarea>
+            </div>
+            <button class="btn-comprar" onclick="enviarPedidoWhatsApp()">Enviar por WhatsApp ahora</button>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="main.js"></script>
+  </body>
+</html>
